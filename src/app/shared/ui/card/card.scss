@@ -1,0 +1,14 @@
+@use 'styles/tokens' as *;
+
+.card {
+  background-color: $color-white;
+  border: $border-width-thin solid $color-border;
+  border-radius: $border-radius-base;
+  padding: 0;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    box-shadow: $shadow-base;
+    border-color: $color-primary-500;
+  }
+}

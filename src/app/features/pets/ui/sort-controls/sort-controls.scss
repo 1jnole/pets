@@ -1,0 +1,59 @@
+@use 'styles/tokens' as *;
+@use 'styles/tokens/breakpoints' as bp;
+
+.sort-controls {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin-bottom: $spacing-6;
+
+  @include bp.bp-up(md) {
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-4;
+  }
+}
+
+.sort-controls__label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.sort-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.sort-controls__button {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: $spacing-2 $spacing-4;
+  border: $border-width-thin solid $color-border;
+  border-radius: $border-radius-base;
+  background-color: $color-white;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:hover {
+    background-color: $color-primary-100;
+    border-color: $color-primary-500;
+    color: $color-primary-700;
+  }
+
+  &--active {
+    background-color: $color-primary-500;
+    border-color: $color-primary-500;
+    color: $color-white;
+    font-weight: $font-weight-semibold;
+
+    &:hover {
+      background-color: $color-primary-700;
+      border-color: $color-primary-700;
+      color: $color-white;
+    }
+  }
+}

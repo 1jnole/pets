@@ -1,0 +1,49 @@
+@use 'styles/tokens' as *;
+@use 'styles/tokens/breakpoints' as bp;
+
+.home-header {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  margin-bottom: $spacing-8;
+  padding: $spacing-5;
+
+  @include bp.bp-up(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-6;
+  }
+}
+
+.home-header__title-section {
+  h1 {
+    margin: 0;
+    font-size: $heading-1-size;
+    font-weight: $heading-1-weight;
+    color: $color-primary-500;
+  }
+}
+
+.home-header__actions {
+  display: flex;
+  gap: $spacing-3;
+
+  @include bp.bp-up(md) {
+    flex-shrink: 0;
+  }
+}
+
+.home-header__pet-of-day-button {
+  width: 100%;
+  justify-content: center;
+
+  @include bp.bp-up(md) {
+    width: auto;
+  }
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+}

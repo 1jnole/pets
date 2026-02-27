@@ -1,0 +1,85 @@
+@if (loading()) {
+  <div class="pet-detail-loading">
+    <p>{{ 'common.loading' | translate }}</p>
+  </div>
+} @else if (error()) {
+  <div class="pet-detail-error">
+    <p>{{ 'common.error' | translate }}: {{ error() }}</p>
+    <app-button (clicked)="goBack()">{{ 'pet.backToList' | translate }}</app-button>
+  </div>
+} @else if (pet(); as petData) {
+  <div class="pet-detail">
+    <div class="pet-detail__header">
+      <app-button variant="outline" (clicked)="goBack()"> ← {{ 'pet.backToList' | translate }} </app-button>
+    </div>
+
+    <div class="pet-detail__content">
+      <div class="pet-detail__image-container">
+        <img [ngSrc]="petData.photo_url" [alt]="petData.name" class="pet-detail__image" fill priority />
+        @if (petData.health) {
+          <span class="pet-detail__health-badge" [attr.data-health]="petData.health.status">
+            {{ 'health.' + petData.health.status | translate }}
+          </span>
+        }
+      </div>
+
+      <div class="pet-detail__info">
+        <h1 class="pet-detail__name">
+          {{ petData.name }}
+          @if (isPetOfTheDay()) {
+            <span class="pet-detail__pet-of-day-text">🌟 {{ 'home.petOfTheDay' | translate }}</span>
+          }
+        </h1>
+
+        <p class="pet-detail__kind">
+          {{ 'petKinds.' + petData.kind | translate }}
+        </p>
+
+        <div class="pet-detail__description">
+          <h2>{{ 'pet.description' | translate }}</h2>
+          <p>{{ petData.description }}</p>
+        </div>
+
+        <div class="pet-detail__traits">
+          <h2>{{ 'pet.name' | translate }}</h2>
+
+          <dl class="pet-detail__traits-list">
+            <div class="pet-detail__trait">
+              <dt>{{ 'pet.weight' | translate }}</dt>
+              <dd>{{ petData.weight }} {{ 'units.grams' | translate }}</dd>
+            </div>
+
+            <div class="pet-detail__trait">
+              <dt>{{ 'pet.height' | translate }}</dt>
+              <dd>{{ petData.height }} {{ 'units.centimeters' | translate }}</dd>
+            </div>
+
+            <div class="pet-detail__trait">
+              <dt>{{ 'pet.length' | translate }}</dt>
+              <dd>{{ petData.length }} {{ 'units.centimeters' | translate }}</dd>
+            </div>
+
+            @if (petData.kind === 'cat' && petData.number_of_lives !== undefined) {
+              <div class="pet-detail__trait">
+                <dt>{{ 'pet.lives' | translate }}</dt>
+                <dd>{{ petData.number_of_lives }}</dd>
+              </div>
+            }
+
+            @if (petData.health) {
+              <div class="pet-detail__trait">
+                <dt>{{ 'pet.health' | translate }}</dt>
+                <dd>
+                  {{ 'health.' + petData.health.status | translate }}
+                  <span class="pet-detail__health-ratio">
+                    ({{ 'pet.healthRatio' | translate }}: {{ petData.health.ratio | number: '1.2-2' }})
+                  </span>
+                </dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+}

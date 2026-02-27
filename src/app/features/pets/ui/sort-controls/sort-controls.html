@@ -1,0 +1,20 @@
+<div class="sort-controls">
+  <span class="sort-controls__label">{{ 'sort.title' | translate }}</span>
+  <div class="sort-controls__buttons">
+    @for (field of SortKeys; track field) {
+      <button
+        type="button"
+        class="sort-controls__button"
+        [class.sort-controls__button--active]="currentField() === field"
+        (click)="onSortChange(field)"
+      >
+        <span class="sort-controls__button-text">{{ 'sort.' + field | translate }}</span>
+        @if (currentField() === field) {
+          <span class="sort-controls__button-arrow">
+            {{ currentDirection() === 'asc' ? '↑' : '↓' }}
+          </span>
+        }
+      </button>
+    }
+  </div>
+</div>

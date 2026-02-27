@@ -1,0 +1,10 @@
+<button
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.data-variant]="variant()"
+  [attr.data-size]="size()"
+  class="btn"
+  (click)="onClick()"
+>
+  <ng-content />
+</button>

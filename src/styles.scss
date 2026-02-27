@@ -1,0 +1,96 @@
+@use './styles/fonts';
+@use './styles/tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: $body-size;
+  font-weight: $body-weight;
+  line-height: $body-line-height;
+  color: $color-text-primary;
+  background-color: $color-bg-primary;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: $font-family-heading;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+h1 {
+  font-size: $heading-1-size;
+  font-weight: $heading-1-weight;
+  line-height: $heading-1-line-height;
+}
+
+h2 {
+  font-size: $heading-2-size;
+  font-weight: $heading-2-weight;
+  line-height: $heading-2-line-height;
+}
+
+h3 {
+  font-size: $heading-3-size;
+  font-weight: $heading-3-weight;
+  line-height: $heading-3-line-height;
+}
+
+p {
+  margin: 0 0 $spacing-4;
+}
+
+a {
+  color: $color-primary-500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-primary-500;
+    text-decoration: underline;
+  }
+
+  &:focus {
+    outline: 2px solid $color-primary-500;
+    outline-offset: 2px;
+  }
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

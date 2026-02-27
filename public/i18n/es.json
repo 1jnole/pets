@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "Fever Pets"
+  },
+  "home": {
+    "title": "Lista de Mascotas",
+    "petOfTheDay": "Mascota del Día",
+    "viewPetOfTheDay": "Ver Mascota del Día",
+    "noPetsFound": "No se encontraron mascotas",
+    "loading": "Cargando mascotas..."
+  },
+  "pet": {
+    "name": "Nombre",
+    "kind": "Tipo",
+    "weight": "Peso",
+    "height": "Altura",
+    "length": "Longitud",
+    "description": "Descripción",
+    "health": "Salud",
+    "healthRatio": "Ratio",
+    "lives": "Vidas",
+    "backToList": "Volver a la Lista"
+  },
+  "petKinds": {
+    "dog": "Perro",
+    "cat": "Gato"
+  },
+  "health": {
+    "healthy": "Saludable",
+    "very healthy": "Muy Saludable",
+    "unhealthy": "No Saludable"
+  },
+  "sort": {
+    "title": "Ordenar por",
+    "name": "Nombre",
+    "weight": "Peso",
+    "height": "Altura",
+    "length": "Longitud",
+    "kind": "Tipo"
+  },
+  "units": {
+    "grams": "g",
+    "centimeters": "cm"
+  },
+  "common": {
+    "error": "Ocurrió un error",
+    "retry": "Reintentar",
+    "loading": "Cargando...",
+    "noData": "No hay datos disponibles"
+  }
+}

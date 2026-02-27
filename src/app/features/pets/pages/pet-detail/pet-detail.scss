@@ -1,0 +1,171 @@
+@use 'styles/tokens' as *;
+@use 'styles/tokens/breakpoints' as bp;
+
+.pet-detail-loading,
+.pet-detail-error {
+  min-height: 50vh;
+  padding: $spacing-8;
+  text-align: center;
+
+  p {
+    font-size: $font-size-lg;
+    color: $color-text-secondary;
+  }
+}
+
+.pet-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pet-detail__header {
+  margin-bottom: $spacing-6;
+}
+
+.pet-detail__content {
+  display: grid;
+  gap: $spacing-6;
+
+  @include bp.bp-up(md) {
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-8;
+  }
+
+  @include bp.bp-up(lg) {
+    gap: $spacing-12;
+  }
+}
+
+.pet-detail__image-container {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: $color-neutral-100;
+  border-radius: $border-radius-base;
+  box-shadow: $shadow-lg;
+}
+
+.pet-detail__image {
+  object-fit: cover;
+}
+
+.pet-detail__health-badge {
+  position: absolute;
+  top: $spacing-4;
+  right: $spacing-4;
+  padding: $spacing-2 $spacing-4;
+  border-radius: $border-radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-transform: capitalize;
+  color: $color-white;
+  box-shadow: $shadow-base;
+
+  &[data-health='unhealthy'] {
+    background-color: $color-error;
+  }
+
+  &[data-health='healthy'] {
+    background-color: $color-warning;
+  }
+
+  &[data-health='very healthy'] {
+    background-color: $color-success;
+  }
+}
+
+.pet-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.pet-detail__name {
+  font-size: $heading-1-size;
+  font-weight: $heading-1-weight;
+  color: $color-primary-500;
+  margin: 0;
+
+  @include bp.bp-up(md) {
+    font-size: $font-size-2xl;
+  }
+
+  @include bp.bp-up(lg) {
+    font-size: 2rem;
+  }
+}
+
+.pet-detail__pet-of-day-text {
+  font-size: 0.75rem;
+  font-weight: $font-weight-normal;
+  color: #fbbf24;
+  margin-left: $spacing-2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.pet-detail__kind {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.pet-detail__description h2,
+.pet-detail__traits h2 {
+  font-weight: $heading-2-weight;
+  color: $color-text-primary;
+  margin-bottom: $spacing-3;
+}
+
+.pet-detail__description h2 {
+  font-size: $heading-2-size;
+}
+
+.pet-detail__traits h2 {
+  font-size: $heading-3-size;
+  margin-bottom: $spacing-4;
+}
+
+.pet-detail__description p {
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+  margin: 0;
+}
+
+.pet-detail__traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin: 0;
+}
+
+.pet-detail__trait {
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-3;
+  background-color: $color-bg-secondary;
+  border-radius: $border-radius-base;
+  border: $border-width-thin solid $color-border;
+
+  dt {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  dd {
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin: 0;
+  }
+}
+
+.pet-detail__health-ratio {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-left: $spacing-2;
+}

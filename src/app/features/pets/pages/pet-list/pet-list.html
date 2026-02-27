@@ -1,0 +1,28 @@
+<div class="sort-controls">
+  <app-sort-controls
+    [currentField]="petsFacade.currentSortField()"
+    [currentDirection]="petsFacade.currentSortDir()"
+    (sortChange)="onSortChange($event)"
+  />
+  <app-button variant="secondary" (clicked)="scrollToPetOfTheDay()" class="pet-of-day-button">
+    🌟 {{ 'home.petOfTheDay' | translate }}
+  </app-button>
+</div>
+
+<cdk-virtual-scroll-viewport
+  [itemSize]="ITEM_SIZE"
+  [minBufferPx]="ITEM_SIZE * 5"
+  [maxBufferPx]="ITEM_SIZE * 10"
+  class="pet-list-viewport"
+  (scrolledIndexChange)="onScrollIndexChange($event)"
+>
+  <div class="row" *cdkVirtualFor="let pet of petsFacade.petsWithHealth(); trackBy: trackByPetId">
+    <app-pet-card
+      class="pet-item"
+      [pet]="pet"
+      [health]="pet.health"
+      [isPetOfTheDay]="pet.id === petOfTheDayId()"
+      (cardClick)="onCardClick(pet.id)"
+    />
+  </div>
+</cdk-virtual-scroll-viewport>

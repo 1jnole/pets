@@ -1,0 +1,50 @@
+@let petData = pet();
+@let healthData = health();
+
+<app-card (click)="cardClick.emit(petData.id)">
+  <div class="pet-card" [class.pet-card--pet-of-the-day]="isPetOfTheDay()">
+    <div class="pet-card__image">
+      <img priority [ngSrc]="petData.photo_url" [alt]="petData.name" class="pet-card__img" fill />
+      @if (isPetOfTheDay()) {
+        <span class="pet-card__pet-of-the-day-badge"> 🌟 {{ 'home.petOfTheDay' | translate }} </span>
+      }
+      @if (healthData) {
+        <span class="pet-card__health-badge" [attr.data-health]="healthData.status">
+          {{ 'health.' + healthData.status | translate }}
+        </span>
+      }
+    </div>
+
+    <div class="pet-card__content">
+      <h3 class="pet-card__name">{{ petData.name }}</h3>
+
+      <p class="pet-card__kind">
+        {{ 'petKinds.' + petData.kind | translate }}
+      </p>
+
+      <dl class="pet-card__traits">
+        <div class="pet-card__trait">
+          <dt>{{ 'pet.weight' | translate }}</dt>
+          <dd>{{ petData.weight }} {{ 'units.grams' | translate }}</dd>
+        </div>
+
+        <div class="pet-card__trait">
+          <dt>{{ 'pet.height' | translate }}</dt>
+          <dd>{{ petData.height }} {{ 'units.centimeters' | translate }}</dd>
+        </div>
+
+        <div class="pet-card__trait">
+          <dt>{{ 'pet.length' | translate }}</dt>
+          <dd>{{ petData.length }} {{ 'units.centimeters' | translate }}</dd>
+        </div>
+
+        @if (petData.kind === 'cat' && petData.number_of_lives !== undefined) {
+          <div class="pet-card__trait">
+            <dt>{{ 'pet.lives' | translate }}</dt>
+            <dd>{{ petData.number_of_lives }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</app-card>

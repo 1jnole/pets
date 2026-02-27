@@ -1,0 +1,64 @@
+@use 'styles/tokens' as *;
+@use 'styles/tokens/breakpoints' as bp;
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-5;
+  flex-wrap: wrap;
+
+  @include bp.bp-up(md) {
+    justify-content: space-between;
+  }
+}
+
+.row {
+  display: flex;
+  max-width: 400px;
+  margin: 0 auto;
+  padding-bottom: $spacing-5;
+
+  @include bp.bp-down(sm) {
+    padding-bottom: $spacing-3;
+  }
+
+  @include bp.bp-up(sm) {
+    max-width: 500px;
+  }
+
+  @include bp.bp-up(lg) {
+    max-width: 600px;
+  }
+}
+
+.pet-list-viewport {
+  height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-2;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.pet-item {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 370px;
+  padding: $spacing-2;
+  box-sizing: border-box;
+
+  @include bp.bp-up(sm) {
+    width: 500px;
+    height: auto;
+    padding: $spacing-3;
+  }
+
+  @include bp.bp-up(lg) {
+    width: 600px;
+    height: auto;
+    padding: 0;
+  }
+}
